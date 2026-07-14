@@ -68,3 +68,37 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+
+## Development Notes
+
+During the production build (`npm run build`), ESLint reported the following
+React Hooks warning:
+
+```
+React Hook useCallback has missing dependencies:
+'addNode' and 'getNodeID'.
+```
+
+The `onDrop` callback in `ui.js` referenced `addNode` and `getNodeID` from the
+Zustand store but only listed `reactFlowInstance` in its dependency array.
+
+To satisfy the `react-hooks/exhaustive-deps` rule and ensure the callback
+always captures the latest function references, the dependency array was
+updated from:
+
+```javascript
+[reactFlowInstance]
+```
+
+to:
+
+```javascript
+[reactFlowInstance, addNode, getNodeID]
+```
+
+This removes the React Hooks warning while preserving the existing behavior.
+
+The remaining build messages relate to the Create React App starter template
+(e.g. Browserslist updates and deprecated CRA tooling) and are external
+dependency warnings rather than issues with this implementation.
