@@ -22,6 +22,10 @@ the graph forms a valid Directed Acyclic Graph (DAG).
 cd backend
 pip install fastapi uvicorn
 uvicorn main:app --reload
+
+cd proj dir
+pip install requirements.txt
+uvicorn main:app --reload
 ```
 
 Runs on:
